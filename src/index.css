@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 190 90% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 40% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 40% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 200 80% 55%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 40% 18%;
+    --input: 222 40% 15%;
+    --ring: 190 90% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom flood zone colors */
+    --zone-danger: 0 72% 51%;
+    --zone-warning: 38 92% 50%;
+    --zone-safe: 160 84% 39%;
+    --zone-info: 200 80% 55%;
+
+    /* Glows */
+    --glow-danger: 0 0 30px hsl(0 72% 51% / 0.4);
+    --glow-warning: 0 0 30px hsl(38 92% 50% / 0.4);
+    --glow-safe: 0 0 30px hsl(160 84% 39% / 0.4);
+    --glow-primary: 0 0 40px hsl(190 90% 50% / 0.3);
+
+    /* Water gradient */
+    --water-gradient: linear-gradient(135deg, hsl(200 80% 55% / 0.2) 0%, hsl(220 80% 45% / 0.1) 100%);
+    --danger-gradient: linear-gradient(135deg, hsl(0 72% 51% / 0.2) 0%, hsl(0 72% 30% / 0.1) 100%);
+    --warning-gradient: linear-gradient(135deg, hsl(38 92% 50% / 0.2) 0%, hsl(38 92% 30% / 0.1) 100%);
+    --safe-gradient: linear-gradient(135deg, hsl(160 84% 39% / 0.2) 0%, hsl(160 84% 25% / 0.1) 100%);
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 190 90% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 40% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 40% 18%;
+    --sidebar-ring: 190 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .zone-badge-danger {
+    @apply bg-destructive/20 text-destructive border border-destructive/30;
+    box-shadow: var(--glow-danger);
+  }
+
+  .zone-badge-warning {
+    @apply border;
+    background: hsl(var(--zone-warning) / 0.2);
+    color: hsl(var(--zone-warning));
+    border-color: hsl(var(--zone-warning) / 0.3);
+    box-shadow: var(--glow-warning);
+  }
+
+  .zone-badge-safe {
+    @apply border;
+    background: hsl(var(--zone-safe) / 0.2);
+    color: hsl(var(--zone-safe));
+    border-color: hsl(var(--zone-safe) / 0.3);
+    box-shadow: var(--glow-safe);
+  }
+
+  .card-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-50;
+    background: var(--water-gradient);
+  }
+
+  .pulse-danger {
+    animation: pulse-danger 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .pulse-warning {
+    animation: pulse-warning 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-danger {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px hsl(0 72% 51% / 0.6);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 40px hsl(0 72% 51% / 0.8);
+  }
+}
+
+@keyframes pulse-warning {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 15px hsl(38 92% 50% / 0.4);
+  }
+  50% {
+    opacity: 0.9;
+    box-shadow: 0 0 25px hsl(38 92% 50% / 0.6);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wave {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-25%) translateY(2px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.wave-animation {
+  animation: wave 8s linear infinite;
+}
+
+@keyframes loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loading-bar 1.5s ease-in-out infinite;
+}
